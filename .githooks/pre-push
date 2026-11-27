@@ -1,0 +1,3 @@
+#!/bin/sh
+# The wiki is no cargo workspace: run the hook of the code repository beside it.
+exec cargo +stable run --locked --offline --quiet --manifest-path "${PWD%.wiki}/Cargo.toml" -p xtask -- hook wiki-pre-push "$@"
